@@ -1,0 +1,208 @@
+/* ===== Variables ===== */
+:root {
+  --papel: #f6f7f4;
+  --cuadricula: #dfe4ea;
+  --tinta: #12263f;
+  --tinta-suave: #4a5b70;
+  --linea: #12263f;
+  --acento: #e8a317;
+  --ok: #1d7a46;
+  --error: #b3261e;
+  --superficie: #ffffff;
+  --fuente: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+/* Fondo tipo hoja cuadriculada (guiño al boceto del diseño) */
+body {
+  margin: 0;
+  padding: 24px 16px 48px;
+  font-family: var(--fuente);
+  color: var(--tinta);
+  background-color: var(--papel);
+  background-image:
+    linear-gradient(var(--cuadricula) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cuadricula) 1px, transparent 1px);
+  background-size: 24px 24px;
+  line-height: 1.45;
+}
+
+/* ===== Encabezado ===== */
+.encabezado {
+  max-width: 760px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo {
+  width: 72px;
+  height: 72px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--linea);
+  border-radius: 50%;
+  background: var(--superficie);
+  color: var(--tinta);
+}
+
+.encabezado h1 {
+  flex: 1;
+  margin: 0;
+  padding: 18px 24px;
+  font-size: 1.9rem;
+  letter-spacing: 0.02em;
+  background: var(--tinta);
+  color: #fff;
+  border-radius: 4px;
+}
+
+/* ===== Secciones ===== */
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  display: grid;
+  gap: 20px;
+}
+
+.seccion {
+  background: var(--superficie);
+  border: 2px solid var(--linea);
+  border-radius: 4px;
+  padding: 20px 24px 24px;
+}
+
+.seccion h2 {
+  margin: 0 0 16px;
+  font-size: 1.25rem;
+  padding-bottom: 8px;
+  border-bottom: 3px solid var(--acento);
+  display: inline-block;
+}
+
+.seccion h3 {
+  margin: 20px 0 8px;
+  font-size: 1rem;
+}
+
+/* ===== Formularios ===== */
+label { font-weight: 600; }
+
+.fila {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.fila input { flex: 1; min-width: 160px; }
+
+.campo {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.con-unidad { display: flex; align-items: center; gap: 8px; }
+
+input {
+  font: inherit;
+  padding: 8px 10px;
+  border: 2px solid var(--linea);
+  border-radius: 3px;
+  background: #fff;
+  color: var(--tinta);
+  width: 100%;
+}
+
+input.corto { width: 130px; }
+
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 2px;
+}
+
+/* ===== Botones ===== */
+button {
+  font: inherit;
+  font-weight: 700;
+  padding: 9px 20px;
+  border: 2px solid var(--linea);
+  border-radius: 999px;
+  background: var(--acento);
+  color: var(--tinta);
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+
+button:hover:not(:disabled) { background: #f3b93a; }
+button:active:not(:disabled) { transform: translateY(1px); }
+
+button:disabled {
+  background: #e6e9ee;
+  color: #8a96a6;
+  border-color: #aeb8c5;
+  cursor: not-allowed;
+}
+
+.botones {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+/* ===== Mensajes de validación ===== */
+.mensaje {
+  min-height: 1.4em;
+  margin: 10px 0 0;
+  font-weight: 600;
+}
+.mensaje.error { color: var(--error); }
+.mensaje.ok { color: var(--ok); }
+
+/* ===== Lista de ciudades ===== */
+.lista-ciudades {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 2px solid var(--linea);
+  border-radius: 3px;
+  min-height: 120px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.lista-ciudades li {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--cuadricula);
+}
+.lista-ciudades li:last-child { border-bottom: none; }
+.lista-ciudades .vacio { color: var(--tinta-suave); font-style: italic; }
+
+/* ===== Resultados ===== */
+.resultados {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-left: 5px solid var(--acento);
+  background: var(--papel);
+}
+.resultado { margin: 6px 0; font-size: 1.05rem; }
+.resultado .etiqueta { font-weight: 600; margin-right: 6px; }
+
+/* ===== Móvil ===== */
+@media (max-width: 560px) {
+  .campo { grid-template-columns: 1fr; }
+  .encabezado h1 { font-size: 1.4rem; padding: 14px 16px; }
+  .logo { width: 56px; height: 56px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button { transition: none; }
+}

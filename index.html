@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logic Services - Rutas de entrega</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- ENCABEZADO: logo de la empresa + nombre de la aplicación -->
+  <header class="encabezado">
+    <div class="logo" aria-label="Logo de la empresa">
+      <svg viewBox="0 0 48 48" width="48" height="48" role="img" aria-hidden="true">
+        <circle cx="10" cy="38" r="5" fill="currentColor"/>
+        <circle cx="24" cy="10" r="5" fill="currentColor"/>
+        <circle cx="38" cy="32" r="5" fill="currentColor"/>
+        <path d="M10 38 L24 10 L38 32 Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h1>Logic Services</h1>
+  </header>
+
+  <main>
+
+    <!-- SECCIÓN 1: PUNTOS DE ENTREGA -->
+    <section class="seccion" aria-labelledby="t-puntos">
+      <h2 id="t-puntos">Puntos de entrega</h2>
+
+      <div class="fila">
+        <label for="txtCiudad">Ciudad:</label>
+        <input type="text" id="txtCiudad" autocomplete="off" placeholder="Ej: Quito">
+        <button type="button" id="btnAgregarCiudad">Agregar ciudad</button>
+      </div>
+      <p class="mensaje" id="msgCiudad" role="status"></p>
+
+      <h3>Lista de ciudades:</h3>
+      <ul id="listaCiudades" class="lista-ciudades">
+        <li class="vacio">Aún no hay ciudades registradas.</li>
+      </ul>
+    </section>
+
+    <!-- SECCIÓN 2: CONEXIONES (RUTAS) -->
+    <section class="seccion" aria-labelledby="t-rutas">
+      <h2 id="t-rutas">Conexiones (rutas)</h2>
+
+      <div class="campo">
+        <label for="txtOrigen">Ciudad de origen:</label>
+        <input type="text" id="txtOrigen" list="dlCiudades" autocomplete="off">
+      </div>
+      <div class="campo">
+        <label for="txtDestino">Ciudad de destino:</label>
+        <input type="text" id="txtDestino" list="dlCiudades" autocomplete="off">
+      </div>
+      <div class="campo">
+        <label for="txtDistancia">Distancia entre las ciudades:</label>
+        <span class="con-unidad">
+          <input type="number" id="txtDistancia" min="1" step="any" class="corto">
+          <span>km</span>
+        </span>
+      </div>
+
+      <button type="button" id="btnAgregarRuta" disabled>Agregar ruta</button>
+      <p class="mensaje" id="msgRuta" role="status"></p>
+    </section>
+
+    <!-- SECCIÓN 3: CÁLCULO DE RUTAS -->
+    <section class="seccion" aria-labelledby="t-calculo">
+      <h2 id="t-calculo">Calcular ruta directa o mejor ruta</h2>
+
+      <div class="campo">
+        <label for="txtCalcOrigen">Ciudad de origen:</label>
+        <input type="text" id="txtCalcOrigen" list="dlCiudades" autocomplete="off">
+      </div>
+      <div class="campo">
+        <label for="txtCalcDestino">Ciudad de destino:</label>
+        <input type="text" id="txtCalcDestino" list="dlCiudades" autocomplete="off">
+      </div>
+
+      <div class="botones">
+        <button type="button" id="btnRutaDirecta" disabled>Calcular ruta directa</button>
+        <button type="button" id="btnMejorRuta" disabled>Calcular mejor ruta</button>
+      </div>
+      <p class="mensaje" id="msgCalculo" role="status"></p>
+
+      <div class="resultados">
+        <p class="resultado"><span class="etiqueta">Ruta directa:</span> <strong id="lblRutaDirecta">—</strong></p>
+        <p class="resultado"><span class="etiqueta">Mejor ruta:</span> <strong id="lblMejorRuta">—</strong></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Sugerencias de ciudades registradas para los campos de origen/destino -->
+  <datalist id="dlCiudades"></datalist>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
